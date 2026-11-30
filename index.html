@@ -835,6 +835,7 @@ footer a{color:#ffd9b8}
       <div class="sum"><span id="sumTxt">Tạm tính</span><b id="sumVal">-</b></div>
       <p class="note">Giá và quà tặng sẽ được xác nhận khi tư vấn. Shop miễn phí giao hàng.</p>
       <label style="font-weight:500;font-size:14px"><input type="checkbox" id="agree" style="width:auto;margin-right:6px"> Tôi đồng ý để Bemom liên hệ qua điện thoại/Zalo theo thông tin trên và đã đọc <a href="#chinh-sach-bao-mat" class="policyLink">Chính sách bảo mật</a>.</label>
+      <label style="font-weight:500;font-size:14px;display:block;margin-top:8px"><input type="checkbox" id="promo" style="width:auto;margin-right:6px"> Mẹ đồng ý nhận tin ưu đãi từ Bemom qua tin nhắn/Zalo/email (không bắt buộc, mẹ từ chối bất cứ lúc nào).</label>
       <button class="btn" type="submit" id="submit" data-cta="form">ĐẶT HÀNG NGAY</button>
       <div class="err" id="formErr" style="text-align:center"></div>
     </form>
@@ -877,7 +878,7 @@ footer a{color:#ffd9b8}
 
 <div class="bar" id="bar"><a class="z" href="https://zalo.me/0378229888" target="_blank" rel="noopener" data-track="zalo_bar">Nhắn Zalo</a><a class="o" href="#dat-hang" data-track="cta_bar" data-cta="sticky">Đặt hàng ngay</a></div>
 
-<div class="ck" id="ck" role="dialog" aria-label="Cookie"><b>Bemom dùng cookie</b><br>Cookie đo lường giúp Bemom biết trang nào mẹ thấy khó dùng để cải thiện. Mẹ có thể từ chối bất cứ lúc nào, trang vẫn đặt hàng bình thường.<div class="b"><button id="ckNo">Từ chối</button><button class="y" id="ckYes">Đồng ý</button></div></div>
+<div class="ck" id="ck" role="dialog" aria-label="Cookie"><b>Bemom dùng cookie</b><br>Cookie đo lường giúp Bemom biết trang nào mẹ thấy khó dùng để cải thiện. Bemom chỉ bật đo lường khi mẹ bấm "Đồng ý". Mẹ có thể từ chối bất cứ lúc nào, trang vẫn đặt hàng bình thường.<div class="b"><button id="ckNo">Từ chối</button><button class="y" id="ckYes">Đồng ý</button></div></div>
 
 <dialog id="policy" aria-label="Chính sách bảo mật"><div class="pbody">
 <h2>Chính sách bảo mật thông tin khách hàng</h2>
@@ -885,17 +886,17 @@ footer a{color:#ffd9b8}
 <h3>1. Thông tin Bemom thu thập</h3>
 <p>Khi mẹ đặt hàng hoặc nhờ tư vấn: họ tên, số điện thoại, địa chỉ nhận hàng, dòng bỉm, size, số lượng và cân nặng của bé (nếu mẹ nhập). Khi mẹ nhắn tin qua Fanpage hoặc Zalo: nội dung trao đổi. Khi mẹ xem trang: dữ liệu kỹ thuật như thiết bị, trình duyệt, trang đã xem, nguồn truy cập.</p>
 <h3>2. Bemom dùng thông tin để làm gì</h3>
-<p>Xác nhận và giao đơn; tư vấn size, sản phẩm; hỗ trợ đổi trả, khiếu nại; chăm sóc sau bán hàng; cải thiện trang web. Bemom chỉ gửi thông tin ưu đãi khi mẹ đồng ý và mẹ có thể từ chối nhận bất cứ lúc nào.</p>
+<p>Xác nhận và giao đơn; tư vấn size, sản phẩm; hỗ trợ đổi trả, khiếu nại; chăm sóc sau bán hàng; cải thiện trang web. Bemom chỉ gửi thông tin ưu đãi khi mẹ tích ô đồng ý riêng ở form, và mẹ có thể từ chối nhận bất cứ lúc nào.</p>
 <h3>3. Chia sẻ thông tin</h3>
 <p>Bemom không bán thông tin của mẹ. Thông tin chỉ được chuyển cho đơn vị vận chuyển, đối tác thanh toán, nhà cung cấp công cụ vận hành khi cần để hoàn tất đơn và chăm sóc mẹ, hoặc cho cơ quan nhà nước khi có yêu cầu theo quy định pháp luật.</p>
 <h3>4. Cookie và công cụ đo lường</h3>
-<p>Trang dùng Google Analytics, Meta Pixel (Facebook) và Microsoft Clarity để biết mẹ thấy phần nào khó dùng và đo hiệu quả quảng cáo. Mẹ có thể bấm "Từ chối" ở thông báo cookie để tắt việc đo lường, và đổi lựa chọn bất cứ lúc nào qua mục "Cài đặt cookie" ở chân trang.</p>
+<p>Trang dùng Google Analytics, Meta Pixel (Facebook) và Microsoft Clarity để biết mẹ thấy phần nào khó dùng và đo hiệu quả quảng cáo. Các công cụ này chỉ chạy sau khi mẹ bấm "Đồng ý" ở thông báo cookie. Mẹ bấm "Từ chối" thì không đo lường, và mẹ đổi lựa chọn bất cứ lúc nào qua mục "Cài đặt cookie" ở chân trang.</p>
 <h3>5. Lưu trữ và bảo vệ</h3>
-<p>Thông tin đặt hàng và chăm sóc được lưu 3 năm kể từ lần giao dịch cuối, hoặc lâu hơn nếu pháp luật yêu cầu. Chỉ nhân sự cần thiết mới được xem thông tin của mẹ. Bemom áp dụng các biện pháp hợp lý để tránh mất, lộ hoặc sử dụng sai thông tin.</p>
+<p>Thông tin đặt hàng và chăm sóc được lưu 3 năm kể từ lần giao dịch cuối, hoặc lâu hơn nếu pháp luật yêu cầu. Chỉ nhân sự cần thiết mới được xem thông tin của mẹ. Bemom áp dụng các biện pháp hợp lý để tránh mất, lộ hoặc sử dụng sai thông tin. Khi phát hiện lộ lọt thông tin, Bemom báo cho cơ quan chuyên trách chậm nhất 72 giờ và thông báo cho mẹ theo quy định pháp luật.</p>
 <h3>6. Quyền của mẹ</h3>
-<p>Mẹ có quyền hỏi Bemom đang giữ thông tin gì, yêu cầu chỉnh sửa, rút lại đồng ý, yêu cầu xóa hoặc dừng nhận tin. Mẹ gọi hotline 0969.86.9898, nhắn Zalo Bemom hoặc gửi email 3sgroup.tct@gmail.com, Bemom xác nhận đã nhận yêu cầu trong vòng 2 giờ làm việc, rồi xác minh người yêu cầu và xử lý. Thời gian hoàn thành thông thường là 3 đến 5 ngày làm việc.</p>
+<p>Mẹ có quyền được biết thông tin nào đang được xử lý, xem và yêu cầu chỉnh sửa, yêu cầu cung cấp bản sao, rút lại đồng ý, yêu cầu hạn chế xử lý, phản đối việc nhận tin quảng cáo, yêu cầu xóa và khiếu nại. Yêu cầu rút đồng ý hoặc hạn chế xử lý cần gửi bằng văn bản qua email 3sgroup.tct@gmail.com; hotline 0969.86.9898 và Zalo Bemom dùng để hỗ trợ và hướng dẫn. Bemom xác nhận đã nhận yêu cầu trong vòng 2 giờ làm việc, rồi xác minh người yêu cầu và xử lý. Thời gian hoàn thành thông thường là 3 đến 5 ngày làm việc.</p>
 <h3>7. Thông tin về bé</h3>
-<p>Thông tin về bé do bố mẹ tự nguyện cung cấp và chỉ dùng để tư vấn sản phẩm phù hợp.</p>
+<p>Thông tin về bé do bố mẹ tự nguyện cung cấp và chỉ dùng để tư vấn sản phẩm phù hợp. Bố mẹ là người thực hiện các quyền ở mục 6 thay cho bé.</p>
 <h3>8. Cập nhật chính sách</h3>
 <p>Khi có thay đổi, Bemom cập nhật trên trang này. Cập nhật lần cuối: 30/11/2026. <a href="https://bemom.vn/chinh-sach-bao-mat/" target="_blank" rel="noopener">Xem bản đầy đủ tại bemom.vn</a>.</p>
 <form method="dialog"><button class="btn" value="close">Đã hiểu</button></form>
@@ -1003,7 +1004,7 @@ function track(name,params,std){
 /* ============ Nạp công cụ theo đồng ý cookie ============ */
 function load(src,attrs){var s=document.createElement("script");s.async=true;s.src=src;for(var k in attrs||{})s.setAttribute(k,attrs[k]);document.head.appendChild(s)}
 function loadTrackers(){
-  if(consent==="no"||LOADED.all)return;LOADED.all=1;
+  if(consent!=="yes"||LOADED.all)return;LOADED.all=1;
   if(CFG.GTM_ID){window.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});load("https://www.googletagmanager.com/gtm.js?id="+CFG.GTM_ID);LOADED.gtm=1}
   if(CFG.GA4_ID&&!CFG.GTM_ID){load("https://www.googletagmanager.com/gtag/js?id="+CFG.GA4_ID);gtag("js",new Date());gtag("config",CFG.GA4_ID,{send_page_view:true});LOADED.ga=1}
   if(CFG.META_PIXEL_ID&&!CFG.GTM_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",CFG.META_PIXEL_ID);LOADED.meta=1;fbq("track","PageView",{},{eventID:PV_ID})}
@@ -1015,7 +1016,8 @@ function loadTrackers(){
 }
 var PV_ID=uid();
 loadTrackers();if(consent===null)$("#ck").classList.add("on");
-$("#ckYes").onclick=function(){consent="yes";safe(function(){LS.setItem("consent","yes")});$("#ck").classList.remove("on")};
+$("#ckYes").onclick=function(){consent="yes";safe(function(){LS.setItem("consent","yes")});$("#ck").classList.remove("on");
+  if(CFG.GA4_ID)window["ga-disable-"+CFG.GA4_ID]=false;LOADED.all=0;loadTrackers()};
 $("#ckNo").onclick=function(){consent="no";safe(function(){LS.setItem("consent","no")});$("#ck").classList.remove("on");
   /* tắt công cụ đo đã nạp: GA4, Clarity, Meta, TikTok */
   if(CFG.GA4_ID)window["ga-disable-"+CFG.GA4_ID]=true;
@@ -1102,7 +1104,7 @@ f.addEventListener("submit",function(e){
   if(!$("#agree").checked){$("#formErr").style.display="block";$("#formErr").textContent="Mẹ tick đồng ý để Bemom liên hệ nhé.";return}
   if(!validate())return;
   var val=calc(),id=uid(),btn=$("#submit");btn.disabled=true;btn.textContent="Đang gửi...";
-  var order={combo:comboField.value,size:$("#size").value,event_id:id,time:new Date().toISOString(),name:$("#name").value.trim(),phone:normPhone($("#phone").value),line:$("#line").value,type:$("#type").value,weight:$("#weight").value,qty:comboField.value?(Number(comboField.selectedOptions[0].dataset.qty)||null):Number($("#qty").value),addr:$("#addr").value.trim(),total_est:val,ab_headline:VAR,seconds_on_page:Math.round((Date.now()-T0)/1e3),fbp:cookie("_fbp"),fbc:cookie("_fbc")||(ATTR.fbclid?"fb.1."+Date.now()+"."+ATTR.fbclid:""),ttclid:ATTR.ttclid||"",attr:ATTR,ua:navigator.userAgent};
+  var order={combo:comboField.value,size:$("#size").value,event_id:id,time:new Date().toISOString(),name:$("#name").value.trim(),phone:normPhone($("#phone").value),line:$("#line").value,type:$("#type").value,weight:$("#weight").value,qty:comboField.value?(Number(comboField.selectedOptions[0].dataset.qty)||null):Number($("#qty").value),addr:$("#addr").value.trim(),total_est:val,promo_consent:$("#promo").checked,ab_headline:VAR,seconds_on_page:Math.round((Date.now()-T0)/1e3),fbp:cookie("_fbp"),fbc:cookie("_fbc")||(ATTR.fbclid?"fb.1."+Date.now()+"."+ATTR.fbclid:""),ttclid:ATTR.ttclid||"",attr:ATTR,ua:navigator.userAgent};
   function done(sentOk){
     submitted=true;
     if(sentOk) track("lead_submit",{value:val||0,currency:"VND",line:order.line,qty:order.qty,delivered:sentOk},{name:"Lead",id:id,tt:"SubmitForm",data:{value:val||0,currency:"VND",content_name:order.line}});
