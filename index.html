@@ -834,7 +834,7 @@ footer a{color:#ffd9b8}
       <div data-f="addr"><label for="addr">Địa chỉ nhận hàng <span class="note">(tỉnh/thành, quận/huyện, phường/xã)</span></label><input id="addr" name="addr" autocomplete="street-address" required><div class="err">Mẹ nhập địa chỉ giúp Bemom</div></div>
       <div class="sum"><span id="sumTxt">Tạm tính</span><b id="sumVal">-</b></div>
       <p class="note">Giá và quà tặng sẽ được xác nhận khi tư vấn. Shop miễn phí giao hàng.</p>
-      <label style="font-weight:500;font-size:14px"><input type="checkbox" id="agree" style="width:auto;margin-right:6px"> Tôi đồng ý để Bemom liên hệ qua điện thoại/Zalo theo thông tin trên.</label>
+      <label style="font-weight:500;font-size:14px"><input type="checkbox" id="agree" style="width:auto;margin-right:6px"> Tôi đồng ý để Bemom liên hệ qua điện thoại/Zalo theo thông tin trên và đã đọc <a href="#chinh-sach-bao-mat" class="policyLink">Chính sách bảo mật</a>.</label>
       <button class="btn" type="submit" id="submit" data-cta="form">ĐẶT HÀNG NGAY</button>
       <div class="err" id="formErr" style="text-align:center"></div>
     </form>
@@ -873,16 +873,50 @@ footer a{color:#ffd9b8}
 </div></section>
 
 <section class="end-cta"><div class="letter"><span>GỬI MẸ YÊU THƯƠNG</span><h2>CÙNG BEMOM<br><em>CHĂM BÉ MỖI NGÀY</em></h2><p>Mẹ cần chọn bỉm hay tìm size phù hợp? Bemom luôn sẵn sàng hỗ trợ mẹ.</p><a class="btn" href="#dat-hang">ĐẶT HÀNG NGAY</a><a class="end-zalo" href="https://zalo.me/0378229888" target="_blank" rel="noopener">Nhắn Zalo tư vấn</a></div></section>
-<footer><div class="wrap">Phân phối: Công ty TNHH Thương mại 3S Group, Hoàng Mai, Hà Nội · Hotline <a href="tel:0969869898" data-track="call_footer">0969.86.9898</a><br>© 2026 Bemom Vietnam · <a href="#" id="ckOpen">Cài đặt cookie</a></div></footer>
+<footer><div class="wrap">Phân phối: Công ty TNHH Thương mại 3S Group, Hoàng Mai, Hà Nội · Hotline <a href="tel:0969869898" data-track="call_footer">0969.86.9898</a><br>© 2026 Bemom Vietnam · <a href="#chinh-sach-bao-mat" id="policyOpen">Chính sách bảo mật</a> · <a href="#" id="ckOpen">Cài đặt cookie</a></div></footer>
 
 <div class="bar" id="bar"><a class="z" href="https://zalo.me/0378229888" target="_blank" rel="noopener" data-track="zalo_bar">Nhắn Zalo</a><a class="o" href="#dat-hang" data-track="cta_bar" data-cta="sticky">Đặt hàng ngay</a></div>
 
 <div class="ck" id="ck" role="dialog" aria-label="Cookie"><b>Bemom dùng cookie</b><br>Cookie đo lường giúp Bemom biết trang nào mẹ thấy khó dùng để cải thiện. Mẹ có thể từ chối bất cứ lúc nào, trang vẫn đặt hàng bình thường.<div class="b"><button id="ckNo">Từ chối</button><button class="y" id="ckYes">Đồng ý</button></div></div>
 
+<dialog id="policy" aria-label="Chính sách bảo mật"><div class="pbody">
+<h2>Chính sách bảo mật thông tin khách hàng</h2>
+<p><small>Bemom Vietnam · Công ty TNHH Thương mại 3S Group, Hoàng Mai, Hà Nội · Hotline 0969.86.9898</small></p>
+<h3>1. Thông tin Bemom thu thập</h3>
+<p>Khi mẹ đặt hàng hoặc nhờ tư vấn: họ tên, số điện thoại, địa chỉ nhận hàng, dòng bỉm, size, số lượng và cân nặng của bé (nếu mẹ nhập). Khi mẹ nhắn tin qua Fanpage hoặc Zalo: nội dung trao đổi. Khi mẹ xem trang: dữ liệu kỹ thuật như thiết bị, trình duyệt, trang đã xem, nguồn truy cập.</p>
+<h3>2. Bemom dùng thông tin để làm gì</h3>
+<p>Xác nhận và giao đơn; tư vấn size, sản phẩm; hỗ trợ đổi trả, khiếu nại; chăm sóc sau bán hàng; cải thiện trang web. Bemom chỉ gửi thông tin ưu đãi khi mẹ đồng ý và mẹ có thể từ chối nhận bất cứ lúc nào.</p>
+<h3>3. Chia sẻ thông tin</h3>
+<p>Bemom không bán thông tin của mẹ. Thông tin chỉ được chuyển cho đơn vị vận chuyển, đối tác thanh toán, nhà cung cấp công cụ vận hành khi cần để hoàn tất đơn và chăm sóc mẹ, hoặc cho cơ quan nhà nước khi có yêu cầu theo quy định pháp luật.</p>
+<h3>4. Cookie và công cụ đo lường</h3>
+<p>Trang dùng Google Analytics và Microsoft Clarity để biết mẹ thấy phần nào khó dùng. Mẹ có thể bấm "Từ chối" ở thông báo cookie để tắt việc đo lường, và đổi lựa chọn bất cứ lúc nào qua mục "Cài đặt cookie" ở chân trang.</p>
+<h3>5. Lưu trữ và bảo vệ</h3>
+<p>Thông tin chỉ được lưu trong thời gian cần thiết cho các mục đích trên hoặc theo quy định pháp luật. Chỉ nhân sự cần thiết mới được xem thông tin của mẹ. Bemom áp dụng các biện pháp hợp lý để tránh mất, lộ hoặc sử dụng sai thông tin.</p>
+<h3>6. Quyền của mẹ</h3>
+<p>Mẹ có quyền hỏi Bemom đang giữ thông tin gì, yêu cầu chỉnh sửa, rút lại đồng ý, yêu cầu xóa hoặc dừng nhận tin. Mẹ gọi hotline 0969.86.9898 hoặc nhắn Zalo Bemom, Bemom xác minh người yêu cầu rồi xử lý.</p>
+<h3>7. Thông tin về bé</h3>
+<p>Thông tin về bé do bố mẹ tự nguyện cung cấp và chỉ dùng để tư vấn sản phẩm phù hợp.</p>
+<h3>8. Cập nhật chính sách</h3>
+<p>Khi có thay đổi, Bemom cập nhật trên trang này. Cập nhật lần cuối: 30/11/2026.</p>
+<form method="dialog"><button class="btn" value="close">Đã hiểu</button></form>
+</div></dialog>
+<style>
+#policy{border:0;border-radius:16px;padding:0;max-width:640px;width:calc(100% - 24px);box-shadow:0 12px 36px rgba(20,38,79,.35)}
+#policy::backdrop{background:rgba(20,38,79,.55)}
+#policy .pbody{padding:20px 22px;max-height:80dvh;overflow:auto;font-size:15px;line-height:1.55}
+#policy h2{font-size:20px;margin-bottom:6px}#policy h3{font-size:16px;margin:14px 0 4px}
+#policy .btn{margin-top:16px;width:100%}
+</style>
+<script>
+(function(){var d=document.getElementById('policy');if(!d||!d.showModal)return;
+function open(e){e.preventDefault();d.showModal();}
+document.querySelectorAll('#policyOpen,.policyLink').forEach(function(a){a.addEventListener('click',open);});
+if(location.hash==='#chinh-sach-bao-mat')d.showModal();})();
+</script>
 <script>
 /* ============ CẤU HÌNH: điền ID thật, để trống thì công cụ đó TẮT ============ */
 var CFG={
-  META_PIXEL_ID:"",        // Meta Pixel (Events Manager)
+  META_PIXEL_ID:"3821811654625801",      // Meta Pixel (Events Manager)
   GA4_ID:"G-Z52RCPK915",               // G-XXXXXXXXXX
   GTM_ID:"",               // GTM-XXXXXXX (nếu dùng GTM thì GA4/Pixel cấu hình trong GTM, để trống 2 ô trên)
   TIKTOK_PIXEL_ID:"",      // TikTok Pixel
