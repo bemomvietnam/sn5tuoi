@@ -923,7 +923,7 @@ var CFG={
   TIKTOK_PIXEL_ID:"",      // TikTok Pixel
   CLARITY_ID:"zhg4g99tmu",           // Microsoft Clarity: heatmap + ghi lại phiên
   HOTJAR_ID:"",            // Hotjar (tùy chọn)
-  ENDPOINT:"",             // URL nhận đơn (Google Apps Script/Sheet, CRM, server CAPI). Trống = lưu tạm trên máy khách + gợi ý Zalo
+  ENDPOINT:"https://crmmebe.3sgroup.ai.vn/nhan-don-landing", // URL nhận đơn (Google Apps Script/Sheet, CRM, server CAPI). Trống = lưu tạm trên máy khách + gợi ý Zalo
   CAPI_ENDPOINT:"",        // URL server gửi Conversions API (cần backend, xem ghi chú bàn giao)
   OFFER_END:"",            // "2026-12-31T23:59:00+07:00": hạn ưu đãi chung, ưu tiên hơn bộ đếm 3 ngày 23:45:00 của bản nháp
   ZALO:"https://zalo.me/0378229888",
@@ -1103,7 +1103,7 @@ f.addEventListener("submit",function(e){
   if(Date.now()-T0<3000){$("#formErr").style.display="block";$("#formErr").textContent="Mẹ vui lòng kiểm tra lại thông tin rồi gửi lại nhé.";return}
   if(!$("#agree").checked){$("#formErr").style.display="block";$("#formErr").textContent="Mẹ tick đồng ý để Bemom liên hệ nhé.";return}
   if(!validate())return;
-  var val=calc(),id=uid(),btn=$("#submit");btn.disabled=true;btn.textContent="Đang gửi...";
+  var val=calc(),id=(window.__orderId=window.__orderId||uid()),btn=$("#submit");btn.disabled=true;btn.textContent="Đang gửi...";
   var order={combo:comboField.value,size:$("#size").value,event_id:id,time:new Date().toISOString(),name:$("#name").value.trim(),phone:normPhone($("#phone").value),line:$("#line").value,type:$("#type").value,weight:$("#weight").value,qty:comboField.value?(Number(comboField.selectedOptions[0].dataset.qty)||null):Number($("#qty").value),addr:$("#addr").value.trim(),total_est:val,promo_consent:$("#promo").checked,ab_headline:VAR,seconds_on_page:Math.round((Date.now()-T0)/1e3),fbp:cookie("_fbp"),fbc:cookie("_fbc")||(ATTR.fbclid?"fb.1."+Date.now()+"."+ATTR.fbclid:""),ttclid:ATTR.ttclid||"",attr:ATTR,ua:navigator.userAgent};
   function done(sentOk){
     submitted=true;
@@ -1112,7 +1112,7 @@ f.addEventListener("submit",function(e){
     $("#formWrap").style.display="none";$("#ok").classList.add("on");$("#ok").scrollIntoView({behavior:"smooth",block:"center"});
   }
   if(CFG.ENDPOINT){
-    fetch(CFG.ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(order)}).then(function(response){if(!response.ok)throw new Error("delivery failed");return response.json()}).then(function(result){if(!result || result.success!==true)throw new Error("delivery not confirmed");done(true)}).catch(function(){btn.disabled=false;btn.textContent="ĐẶT HÀNG NGAY";$("#formErr").style.display="block";$("#formErr").innerHTML="Chưa gửi được. Mẹ thử lại hoặc nhắn <a href='"+CFG.ZALO+"' target='_blank' rel='noopener'>Zalo Bemom</a> nhé."});
+    fetch(CFG.ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(order)}).then(function(response){if(!response.ok)throw new Error("delivery failed");return response.json()}).then(function(result){if(!result || (result.ok!==true && result.success!==true))throw new Error("delivery not confirmed");done(true)}).catch(function(){btn.disabled=false;btn.textContent="ĐẶT HÀNG NGAY";$("#formErr").style.display="block";$("#formErr").innerHTML="Chưa gửi được. Mẹ thử lại hoặc nhắn <a href='"+CFG.ZALO+"' target='_blank' rel='noopener'>Zalo Bemom</a> nhé."});
   }else{
     /* chưa cấu hình ENDPOINT: giữ đơn trên máy khách, KHÔNG báo đã gửi cho Bemom */
     $("#ok").querySelector("p").textContent="Trang đang ở chế độ thử, đơn chưa được gửi tới Bemom. Mẹ nhắn Zalo để đặt hàng nhé.";
