@@ -78,7 +78,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--orange)}
 .err{color:#d12d2d;font-size:13px;min-height:0;display:none}
 .bad input,.bad select{border-color:#d12d2d}.bad .err{display:block}
 .sum{background:var(--sky2);border-radius:14px;padding:12px;font-size:clamp(13.5px,3.7vw,15px);display:flex;align-items:center;gap:10px}
-.sum b{color:var(--orange);font-size:clamp(13.5px,3.9vw,18px);line-height:1.35;flex:none;white-space:nowrap}.sum span{min-width:0;flex:1;align-self:stretch;display:flex;align-items:center;line-height:1.4;border-left:2px solid var(--orange);padding-left:10px}.note .ship{display:inline-block;color:var(--orange);font-size:15px;font-weight:800}
+.sum b{color:var(--orange);font-size:clamp(13.5px,3.9vw,18px);line-height:1.35;flex:none;white-space:nowrap}.sum span{min-width:0;flex:1;align-self:stretch;display:flex;align-items:center;line-height:1.4;border-left:2px solid var(--orange);padding-left:10px}.dongy{display:flex;align-items:flex-start;gap:10px;margin:0;font-size:14px;font-weight:500;line-height:1.5;cursor:pointer}.dongy+.dongy{margin-top:2px}.dongy input{flex:none;width:20px;height:20px;min-height:0;margin:1px 0 0;padding:0}.dongy span{flex:1;min-width:0}.note .ship{display:inline-block;color:var(--orange);font-size:15px;font-weight:800}
 .note{font-size:13px;color:#6a7491}
 .hp{position:absolute;left:-9999px;opacity:0;height:0}
 .ok{display:none;text-align:center;padding:10px 0}
@@ -831,8 +831,8 @@ footer a{color:#ffd9b8}
       <div data-f="addr"><label for="addr">Địa chỉ nhận hàng <span class="note">(tỉnh/thành, quận/huyện, phường/xã)</span></label><input id="addr" name="addr" autocomplete="street-address" required><div class="err">Mẹ nhập địa chỉ giúp Bemom</div></div>
       <div class="sum"><b id="sumVal">Bemom chốt đơn<br>cho mẹ nhé.</b><span id="sumTxt">Tạm tính</span></div>
       <p class="note">Giá và quà tặng sẽ được xác nhận khi tư vấn. <strong class="ship">Shop miễn phí giao hàng.</strong></p>
-      <label style="font-weight:500;font-size:14px"><input type="checkbox" id="agree" style="width:auto;margin-right:6px"> Tôi đồng ý để Bemom liên hệ qua điện thoại/Zalo theo thông tin trên và đã đọc <a href="#chinh-sach-bao-mat" class="policyLink">Chính sách bảo mật</a>.</label>
-      <label style="font-weight:500;font-size:14px;display:block;margin-top:8px"><input type="checkbox" id="promo" style="width:auto;margin-right:6px"> Mẹ đồng ý nhận tin ưu đãi từ Bemom qua tin nhắn/Zalo/email (Mẹ có thể từ chối bất cứ lúc nào).</label>
+      <label class="dongy"><input type="checkbox" id="agree"><span>Tôi đồng ý để Bemom liên hệ qua điện thoại/Zalo theo thông tin trên và đã đọc <a href="#chinh-sach-bao-mat" class="policyLink">Chính sách bảo mật</a>.</span></label>
+      <label class="dongy"><input type="checkbox" id="promo"><span>Mẹ đồng ý nhận tin ưu đãi từ Bemom qua tin nhắn/Zalo/email (Mẹ có thể từ chối bất cứ lúc nào).</span></label>
       <button class="btn" type="submit" id="submit" data-cta="form">ĐẶT HÀNG NGAY</button>
       <div class="err" id="formErr" style="text-align:center"></div>
     </form>
