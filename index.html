@@ -90,9 +90,6 @@ footer a{color:#ffd9b8}
 .bar.on{transform:none}
 .bar a,.bar button{flex:1;text-align:center;padding:13px 10px;border-radius:999px;font:inherit;font-weight:800;border:0;cursor:pointer}
 .bar .o{background:var(--orange);color:#fff}.bar .z{background:#0068ff;color:#fff}
-/* Khung chat Zalo OA: nâng lên trên thanh đặt hàng, ẩn khi hộp cookie đang mở */
-.zalo-chat-widget{bottom:84px!important;right:10px!important;z-index:70!important}
-body:has(.ck.on) .zalo-chat-widget{display:none!important}
 .ck{position:fixed;left:12px;right:12px;bottom:90px;max-width:560px;margin:auto;background:#fff;border-radius:16px;box-shadow:0 12px 36px rgba(20,38,79,.28);padding:14px 16px;z-index:80;display:none;font-size:14px}
 .ck.on{display:block}
 .ck .b{display:flex;gap:8px;margin-top:10px}
@@ -877,8 +874,6 @@ body:has(.ck.on) .zalo-chat-widget{display:none!important}
 
 <div class="bar" id="bar"><a class="z" href="https://zalo.me/0378229888" target="_blank" rel="noopener" data-track="zalo_bar">Nhắn Zalo</a><a class="o" href="#dat-hang" data-track="cta_bar" data-cta="sticky">Đặt hàng ngay</a></div>
 
-<div class="zalo-chat-widget" data-oaid="213021494633439265" data-welcome-message="Bemom chào mẹ! Mẹ cần tư vấn chọn size bỉm không ạ?" data-autopopup="0" data-width="320" data-height="420"></div>
-
 <div class="ck" id="ck" role="dialog" aria-label="Cookie"><b>Bemom dùng cookie</b><br>Cookie đo lường giúp Bemom biết trang nào mẹ thấy khó dùng để cải thiện. Bemom chỉ bật đo lường khi mẹ bấm "Đồng ý". Mẹ có thể từ chối bất cứ lúc nào, trang vẫn đặt hàng bình thường.<div class="b"><button id="ckNo">Từ chối</button><button class="y" id="ckYes">Đồng ý</button></div></div>
 
 <dialog id="policy" aria-label="Chính sách bảo mật"><div class="pbody">
@@ -1006,7 +1001,6 @@ function track(name,params,std){
 function load(src,attrs){var s=document.createElement("script");s.async=true;s.src=src;for(var k in attrs||{})s.setAttribute(k,attrs[k]);document.head.appendChild(s)}
 function loadTrackers(){
   if(consent!=="yes"||LOADED.all)return;LOADED.all=1;
-  if(!window.zaloChatLoaded){window.zaloChatLoaded=1;load("https://sp.zalo.me/plugins/sdk.js")}
   if(CFG.GTM_ID){window.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});load("https://www.googletagmanager.com/gtm.js?id="+CFG.GTM_ID);LOADED.gtm=1}
   if(CFG.GA4_ID&&!CFG.GTM_ID){load("https://www.googletagmanager.com/gtag/js?id="+CFG.GA4_ID);gtag("js",new Date());gtag("config",CFG.GA4_ID,{send_page_view:true});LOADED.ga=1}
   if(CFG.META_PIXEL_ID&&!CFG.GTM_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",CFG.META_PIXEL_ID);LOADED.meta=1;fbq("track","PageView",{},{eventID:PV_ID})}
