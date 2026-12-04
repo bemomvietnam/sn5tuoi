@@ -77,13 +77,13 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--orange)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .err{color:#d12d2d;font-size:13px;min-height:0;display:none}
 .bad input,.bad select{border-color:#d12d2d}.bad .err{display:block}
-.sum{background:var(--sky2);border-radius:14px;padding:12px 14px;font-size:15px;display:flex;align-items:center;gap:14px}
-.sum b{color:var(--orange);font-size:18px;line-height:1.35;flex:none}.sum span{min-width:0;flex:1;align-self:stretch;display:flex;align-items:center;border-left:2px solid var(--orange);padding-left:14px}
+.sum{background:var(--sky2);border-radius:14px;padding:12px;font-size:clamp(13.5px,3.7vw,15px);display:flex;align-items:center;gap:10px}
+.sum b{color:var(--orange);font-size:clamp(13.5px,3.9vw,18px);line-height:1.35;flex:none;white-space:nowrap}.sum span{min-width:0;flex:1;align-self:stretch;display:flex;align-items:center;line-height:1.4;border-left:2px solid var(--orange);padding-left:10px}.note .ship{display:inline-block;color:var(--orange);font-size:15px;font-weight:800}
 .note{font-size:13px;color:#6a7491}
 .hp{position:absolute;left:-9999px;opacity:0;height:0}
 .ok{display:none;text-align:center;padding:10px 0}
 .ok.on{display:block}
-.ok h3{font-size:26px;margin-bottom:8px}.madon{background:var(--sky2);border:2px dashed var(--orange);border-radius:14px;padding:14px;margin:14px 0;display:flex;flex-direction:column;align-items:center;gap:6px}.madon b{font-size:30px;color:var(--orange);letter-spacing:2px;user-select:all}.madon button{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 20px;font:inherit;font-weight:800;cursor:pointer}.oknut{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:10px}.oknut .btn{width:100%;max-width:320px;text-align:center}.oknut .btn.mess{background:#0866ff}
+.ok h3{font-size:clamp(17px,5.7vw,26px);white-space:nowrap;margin-bottom:8px}.madon{background:var(--sky2);border:2px dashed var(--orange);border-radius:14px;padding:14px;margin:14px 0;display:flex;flex-direction:column;align-items:center;gap:6px}.madon b{font-size:30px;color:var(--orange);letter-spacing:2px;user-select:all}.madon button{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 20px;font:inherit;font-weight:800;cursor:pointer}.oknut{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:10px}.oknut .btn{width:100%;max-width:320px;text-align:center}.oknut .btn.mess{background:#0866ff}
 .faq details{background:#fff;border-radius:14px;margin:8px 0;padding:14px 18px;box-shadow:0 4px 14px rgba(20,38,79,.07)}
 .faq summary{font-weight:700;color:var(--navy);cursor:pointer}
 .faq details p{margin-top:8px;color:#47526f;font-size:16px}
@@ -830,7 +830,7 @@ footer a{color:#ffd9b8}
       <div data-f="size"><label for="size">Size bỉm Bemom Summer</label><select id="size" name="size"><option value="">Chọn size</option><optgroup label="Tã dán"><option>NB dán · dưới 4 kg · 72 miếng</option><option>S dán · 3–8 kg · 60 miếng</option><option>M dán · 6–11 kg · 52 miếng</option><option>L dán · 9–14 kg · 50 miếng</option></optgroup><optgroup label="Tã quần"><option>M quần · 6–11 kg · 52 miếng</option><option>L quần · 9–12 kg · 50 miếng</option><option>XL quần · 12–17 kg · 48 miếng</option><option>2XL quần · trên 15 kg · 44 miếng</option><option>3XL quần · trên 17 kg · 40 miếng</option><option>4XL quần · trên 20 kg · 38 miếng</option></optgroup></select></div>
       <div data-f="addr"><label for="addr">Địa chỉ nhận hàng <span class="note">(tỉnh/thành, quận/huyện, phường/xã)</span></label><input id="addr" name="addr" autocomplete="street-address" required><div class="err">Mẹ nhập địa chỉ giúp Bemom</div></div>
       <div class="sum"><b id="sumVal">Bemom chốt đơn<br>cho mẹ nhé.</b><span id="sumTxt">Tạm tính</span></div>
-      <p class="note">Giá và quà tặng sẽ được xác nhận khi tư vấn. Shop miễn phí giao hàng.</p>
+      <p class="note">Giá và quà tặng sẽ được xác nhận khi tư vấn. <strong class="ship">Shop miễn phí giao hàng.</strong></p>
       <label style="font-weight:500;font-size:14px"><input type="checkbox" id="agree" style="width:auto;margin-right:6px"> Tôi đồng ý để Bemom liên hệ qua điện thoại/Zalo theo thông tin trên và đã đọc <a href="#chinh-sach-bao-mat" class="policyLink">Chính sách bảo mật</a>.</label>
       <label style="font-weight:500;font-size:14px;display:block;margin-top:8px"><input type="checkbox" id="promo" style="width:auto;margin-right:6px"> Mẹ đồng ý nhận tin ưu đãi từ Bemom qua tin nhắn/Zalo/email (mẹ từ chối bất cứ lúc nào).</label>
       <button class="btn" type="submit" id="submit" data-cta="form">ĐẶT HÀNG NGAY</button>
