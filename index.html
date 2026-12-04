@@ -515,6 +515,7 @@ footer a{color:#ffd9b8}
 .size-guide h2{margin-bottom:0;line-height:1.04}
 .size-guide h2+p{margin:6px 0 8px;line-height:1.2}
 .size-guide h2+p+.size-card{margin-top:8px}
+.szbtn{width:100%;min-height:48px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border:2px solid #d7def0;border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:16px;line-height:1.35;text-align:left;cursor:pointer}.szbtn:after{content:"";flex:none;width:8px;height:8px;margin:-4px 4px 0 0;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(45deg)}.szbtn[aria-expanded=true]{border-color:var(--orange)}.szbtn[aria-expanded=true]:after{margin-top:4px;transform:rotate(225deg)}.szbang{margin-top:8px;padding:10px;border:2px solid #d7def0;border-radius:14px;background:#fff}.szbang[hidden]{display:none}.szbang .szten{margin:0 0 6px;font-size:15px;font-weight:800;line-height:1.3;color:var(--navy)}.szbang .szluoi+.szten{margin-top:12px}.szluoi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.szluoi.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.szluoi button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:68px;padding:6px 1px;border:2px solid #d7def0;border-radius:12px;background:var(--sky2);color:var(--ink);font:inherit;line-height:1.25;cursor:pointer}.szluoi b{font-size:19px;color:var(--navy)}.szluoi span{font-size:13px;font-weight:700;white-space:nowrap}.szluoi small{font-size:12px;color:#5b6584;white-space:nowrap}.szluoi button[aria-pressed=true]{border-color:var(--orange);background:var(--orange);color:#fff}.szluoi button[aria-pressed=true] b,.szluoi button[aria-pressed=true] small{color:#fff}@media(max-width:359px){.szluoi,.szluoi.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -1062,6 +1063,31 @@ document.addEventListener("mouseout",function(e){if(!e.relatedTarget&&e.clientY<
 
 /* ============ Form: validate, đo từng trường, chống spam, gửi đơn ============ */
 document.getElementById("size").addEventListener("change",function(){if(this.value){document.getElementById("line").value="summer";document.getElementById("type").value=this.value.includes("quần")?"quan":"dan";calc()}});
+/* Bảng chọn size gọn: dựng từ chính ô <select id="size">, nên dữ liệu đơn giữ nguyên */
+(function(){
+  var sel=$("#size"),khung=sel.parentNode,nhan=$("label[for=size]",khung);
+  var nut=document.createElement("button"),bang=document.createElement("div");
+  nut.type="button";nut.id="sizeNut";nut.className="szbtn";nut.setAttribute("aria-expanded","false");nut.setAttribute("aria-controls","sizeBang");
+  bang.id="sizeBang";bang.className="szbang";bang.hidden=true;
+  function mo(co){bang.hidden=!co;nut.setAttribute("aria-expanded",co?"true":"false")}
+  function ve(){nut.textContent=sel.value||"Chọn size";$$("button",bang).forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===sel.value?"true":"false")})}
+  $$("optgroup",sel).forEach(function(g){
+    var ten=document.createElement("p"),luoi=document.createElement("div");
+    ten.className="szten";ten.textContent=g.label;luoi.className="szluoi"+(g.children.length>4?" c3":"");
+    $$("option",g).forEach(function(o){
+      var phan=o.value.split(" · "),b=document.createElement("button");
+      b.type="button";b.dataset.v=o.value;b.setAttribute("aria-label",o.value);
+      [["b",phan[0].split(" ")[0]],["span",phan[1]],["small",phan[2]]].forEach(function(x){var e=document.createElement(x[0]);e.textContent=x[1]||"";b.appendChild(e)});
+      b.addEventListener("click",function(){sel.value=sel.value===b.dataset.v?"":b.dataset.v;sel.dispatchEvent(new Event("change",{bubbles:true}));ve();mo(false);nut.focus({preventScroll:true})});
+      luoi.appendChild(b);
+    });
+    bang.appendChild(ten);bang.appendChild(luoi);
+  });
+  nut.addEventListener("click",function(){mo(bang.hidden)});
+  khung.addEventListener("keydown",function(e){if(e.key==="Escape"&&!bang.hidden){mo(false);nut.focus()}});
+  khung.appendChild(nut);khung.appendChild(bang);sel.hidden=true;if(nhan)nhan.htmlFor="sizeNut";
+  ve();
+})();
 var comboField=$("#selectedCombo");
 comboField.addEventListener("change",function(){
   if(comboField.value)$("#line").value="summer";
