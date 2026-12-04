@@ -77,8 +77,8 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--orange)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .err{color:#d12d2d;font-size:13px;min-height:0;display:none}
 .bad input,.bad select{border-color:#d12d2d}.bad .err{display:block}
-.sum{background:var(--sky2);border-radius:14px;padding:12px 14px;font-size:15px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.sum b{color:var(--orange);font-size:20px}
+.sum{background:var(--sky2);border-radius:14px;padding:12px 14px;font-size:15px;display:flex;align-items:center;gap:14px}
+.sum b{color:var(--orange);font-size:18px;line-height:1.35;flex:none}.sum span{min-width:0}
 .note{font-size:13px;color:#6a7491}
 .hp{position:absolute;left:-9999px;opacity:0;height:0}
 .ok{display:none;text-align:center;padding:10px 0}
@@ -806,7 +806,7 @@ footer a{color:#ffd9b8}
 <section class="order" id="dat-hang" data-section="order"><div class="wrap">
   <div class="box">
     <div id="formWrap">
-    <h2>Đặt hàng nhận tư vấn</h2>
+    <h2>Đặt hàng</h2>
     <p class="sub" style="margin-bottom:0">Mẹ vui lòng nhập đúng số điện thoại để nhân viên liên hệ xác nhận đơn.</p>
     <form id="f" novalidate autocomplete="on">
       <div data-f="combo">
@@ -828,7 +828,7 @@ footer a{color:#ffd9b8}
       </div>
       <div data-f="size"><label for="size">Size bỉm Bemom Summer</label><select id="size" name="size"><option value="">Chọn size</option><optgroup label="Tã dán"><option>NB dán · dưới 4 kg · 72 miếng</option><option>S dán · 3–8 kg · 60 miếng</option><option>M dán · 6–11 kg · 52 miếng</option><option>L dán · 9–14 kg · 50 miếng</option></optgroup><optgroup label="Tã quần"><option>M quần · 6–11 kg · 52 miếng</option><option>L quần · 9–12 kg · 50 miếng</option><option>XL quần · 12–17 kg · 48 miếng</option><option>2XL quần · trên 15 kg · 44 miếng</option><option>3XL quần · trên 17 kg · 40 miếng</option><option>4XL quần · trên 20 kg · 38 miếng</option></optgroup></select></div>
       <div data-f="addr"><label for="addr">Địa chỉ nhận hàng <span class="note">(tỉnh/thành, quận/huyện, phường/xã)</span></label><input id="addr" name="addr" autocomplete="street-address" required><div class="err">Mẹ nhập địa chỉ giúp Bemom</div></div>
-      <div class="sum"><span id="sumTxt">Tạm tính</span><b id="sumVal">-</b></div>
+      <div class="sum"><b id="sumVal">Bemom chốt đơn<br>cho mẹ nhé.</b><span id="sumTxt">Tạm tính</span></div>
       <p class="note">Giá và quà tặng sẽ được xác nhận khi tư vấn. Shop miễn phí giao hàng.</p>
       <label style="font-weight:500;font-size:14px"><input type="checkbox" id="agree" style="width:auto;margin-right:6px"> Tôi đồng ý để Bemom liên hệ qua điện thoại/Zalo theo thông tin trên và đã đọc <a href="#chinh-sach-bao-mat" class="policyLink">Chính sách bảo mật</a>.</label>
       <label style="font-weight:500;font-size:14px;display:block;margin-top:8px"><input type="checkbox" id="promo" style="width:auto;margin-right:6px"> Mẹ đồng ý nhận tin ưu đãi từ Bemom qua tin nhắn/Zalo/email (không bắt buộc, mẹ từ chối bất cứ lúc nào).</label>
@@ -1030,10 +1030,9 @@ function calc(){
   var buyingCombo=combo.value!=="";
   $("#qty").disabled=buyingCombo;
   $("[data-f=qty]").hidden=buyingCombo;
-  if(l==="unsure"){$("#sumTxt").textContent="Tạm tính";$("#sumVal").textContent="Bemom báo giá khi tư vấn";return null}
+  if(l==="unsure"){$("#sumTxt").textContent="Chưa chọn dòng bỉm";return null}
   var selection=buyingCombo?combo.selectedOptions[0].text:q+" bịch";
   $("#sumTxt").textContent=selection+" · "+$("#line").selectedOptions[0].text+" · "+$("#type").selectedOptions[0].text;
-  $("#sumVal").textContent="Bemom tư vấn giá";
   return null;
 }
 ["line","type","qty"].forEach(function(i){$("#"+i).addEventListener("change",calc)});calc();
