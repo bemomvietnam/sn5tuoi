@@ -83,7 +83,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--orange)}
 .hp{position:absolute;left:-9999px;opacity:0;height:0}
 .ok{display:none;text-align:center;padding:10px 0}
 .ok.on{display:block}
-.ok h3{font-size:26px;margin-bottom:8px}
+.ok h3{font-size:26px;margin-bottom:8px}.madon{background:var(--sky2);border:2px dashed var(--orange);border-radius:14px;padding:14px;margin:14px 0;display:flex;flex-direction:column;align-items:center;gap:6px}.madon b{font-size:30px;color:var(--orange);letter-spacing:2px;user-select:all}.madon button{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 20px;font:inherit;font-weight:800;cursor:pointer}.oknut{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:10px}.oknut .btn{width:100%;max-width:320px;text-align:center}.oknut .btn.mess{background:#0866ff}
 .faq details{background:#fff;border-radius:14px;margin:8px 0;padding:14px 18px;box-shadow:0 4px 14px rgba(20,38,79,.07)}
 .faq summary{font-weight:700;color:var(--navy);cursor:pointer}
 .faq details p{margin-top:8px;color:#47526f;font-size:16px}
@@ -836,7 +836,7 @@ footer a{color:#ffd9b8}
       <div class="err" id="formErr" style="text-align:center"></div>
     </form>
     </div>
-    <div class="ok" id="ok"><h3>Bemom đã nhận thông tin</h3><p>Nhân viên sẽ gọi cho mẹ để xác nhận đơn. Mẹ muốn được tư vấn nhanh hơn có thể nhắn Zalo.</p><p style="margin-top:14px"><a class="btn" href="https://zalo.me/0378229888" target="_blank" rel="noopener" data-track="zalo_after_lead">Nhắn Zalo Bemom</a></p></div>
+    <div class="ok" id="ok"><h3>Bemom đã nhận thông tin</h3><p>Nhân viên sẽ gọi cho mẹ để xác nhận đơn.</p><div class="madon"><span>Mã đặt hàng của mẹ</span><b id="maDon"></b><button type="button" id="saoMa">Sao chép mã</button></div><p>Mẹ muốn được tư vấn nhanh hơn, sao chép mã rồi gửi cho Bemom nhé.</p><p class="oknut"><a class="btn" href="https://zalo.me/0378229888" target="_blank" rel="noopener" data-track="zalo_after_lead">Nhắn Zalo Bemom</a><a class="btn mess" href="https://m.me/104452535697455" target="_blank" rel="noopener" data-track="mess_after_lead">Nhắn Messenger Bemom</a></p></div>
   </div>
 </div></section>
 
@@ -1098,13 +1098,13 @@ f.addEventListener("submit",function(e){
   if(Date.now()-T0<3000){$("#formErr").style.display="block";$("#formErr").textContent="Mẹ vui lòng kiểm tra lại thông tin rồi gửi lại nhé.";return}
   if(!$("#agree").checked){$("#formErr").style.display="block";$("#formErr").textContent="Mẹ tick đồng ý để Bemom liên hệ nhé.";return}
   if(!validate())return;
-  var val=calc(),id=(window.__orderId=window.__orderId||uid()),btn=$("#submit");btn.disabled=true;btn.textContent="Đang gửi...";
-  var order={combo:comboField.value,size:$("#size").value,event_id:id,time:new Date().toISOString(),name:$("#name").value.trim(),phone:normPhone($("#phone").value),line:$("#line").value,type:$("#type").value,weight:$("#weight").value,qty:comboField.value?(Number(comboField.selectedOptions[0].dataset.qty)||null):Number($("#qty").value),addr:$("#addr").value.trim(),total_est:val,promo_consent:$("#promo").checked,ab_headline:VAR,seconds_on_page:Math.round((Date.now()-T0)/1e3),fbp:cookie("_fbp"),fbc:cookie("_fbc")||(ATTR.fbclid?"fb.1."+Date.now()+"."+ATTR.fbclid:""),ttclid:ATTR.ttclid||"",attr:ATTR,ua:navigator.userAgent};
+  var val=calc(),id=(window.__orderId=window.__orderId||uid()),ma="BM-"+id.slice(-6).toUpperCase(),btn=$("#submit");btn.disabled=true;btn.textContent="Đang gửi...";
+  var order={note:"Mã đặt hàng: "+ma,combo:comboField.value,size:$("#size").value,event_id:id,time:new Date().toISOString(),name:$("#name").value.trim(),phone:normPhone($("#phone").value),line:$("#line").value,type:$("#type").value,weight:$("#weight").value,qty:comboField.value?(Number(comboField.selectedOptions[0].dataset.qty)||null):Number($("#qty").value),addr:$("#addr").value.trim(),total_est:val,promo_consent:$("#promo").checked,ab_headline:VAR,seconds_on_page:Math.round((Date.now()-T0)/1e3),fbp:cookie("_fbp"),fbc:cookie("_fbc")||(ATTR.fbclid?"fb.1."+Date.now()+"."+ATTR.fbclid:""),ttclid:ATTR.ttclid||"",attr:ATTR,ua:navigator.userAgent};
   function done(sentOk){
     submitted=true;
     if(sentOk) track("lead_submit",{value:val||0,currency:"VND",line:order.line,qty:order.qty,delivered:sentOk},{name:"Lead",id:id,tt:"SubmitForm",data:{value:val||0,currency:"VND",content_name:order.line}});
     if(sentOk&&CFG.CAPI_ENDPOINT)safe(function(){navigator.sendBeacon(CFG.CAPI_ENDPOINT,new Blob([JSON.stringify({event_name:"Lead",event_id:id,event_time:Math.floor(Date.now()/1e3),event_source_url:location.href,phone:order.phone,fbp:order.fbp,fbc:order.fbc,value:val||0,currency:"VND"})],{type:"application/json"}))});
-    $("#formWrap").style.display="none";$("#ok").classList.add("on");$("#ok").scrollIntoView({behavior:"smooth",block:"center"});
+    $("#maDon").textContent=ma;$("#formWrap").style.display="none";$("#ok").classList.add("on");$("#ok").scrollIntoView({behavior:"smooth",block:"center"});
   }
   if(CFG.ENDPOINT){
     fetch(CFG.ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(order)}).then(function(response){if(!response.ok)throw new Error("delivery failed");return response.json()}).then(function(result){if(!result || (result.ok!==true && result.success!==true))throw new Error("delivery not confirmed");done(true)}).catch(function(){btn.disabled=false;btn.textContent="ĐẶT HÀNG NGAY";$("#formErr").style.display="block";$("#formErr").innerHTML="Chưa gửi được. Mẹ thử lại hoặc nhắn <a href='"+CFG.ZALO+"' target='_blank' rel='noopener'>Zalo Bemom</a> nhé."});
@@ -1114,6 +1114,7 @@ f.addEventListener("submit",function(e){
     done(false);
   }
 });
+$("#saoMa").addEventListener("click",function(){var b=this,t=$("#maDon").textContent;function xong(){b.textContent="Đã sao chép"}function tay(){var r=document.createRange();r.selectNodeContents($("#maDon"));var c=getSelection();c.removeAllRanges();c.addRange(r);var ok=false;try{ok=document.execCommand("copy")}catch(e){}if(ok)xong();else b.textContent="Mẹ nhấn giữ mã để sao chép"}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(xong,tay);else tay()});
 /* bỏ dở form: có nhập rồi nhưng rời trang chưa gửi */
 function abandon(){if(started&&!submitted&&!seen.aband){seen.aband=1;var last=Object.keys(fieldsDone).pop()||"";track("form_abandon",{fields_done:Object.keys(fieldsDone).length,last_field:last})}}
 addEventListener("pagehide",abandon);document.addEventListener("visibilitychange",function(){if(document.hidden)abandon()});
