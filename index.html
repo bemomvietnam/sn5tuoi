@@ -1024,16 +1024,20 @@ $("#ckOpen").onclick=function(e){e.preventDefault();$("#ck").classList.add("on")
 
 /* ============ Giá + tạm tính ============ */
 $$("[data-price]").forEach(function(el){var p=CFG.PRICES[el.dataset.price];el.innerHTML="Từ "+vnd(Math.min(p.dan,p.quan))+" <small>/ bịch</small>"});
+function sizeType(v){return v.indexOf("quần")>-1?"quan":"dan"}
 function calc(){
   var l=$("#line").value,t=$("#type").value,q=+$("#qty").value;
-  var combo=$("#selectedCombo");
+  var combo=$("#selectedCombo"),size=$("#size");
   if(l!=="summer")combo.value="";
+  /* bảng size là của Bemom Summer: đổi dòng bỉm hoặc loại tã thì bỏ size không còn khớp */
+  if(size.value&&(l!=="summer"||sizeType(size.value)!==t)){size.value="";size.dispatchEvent(new Event("change"))}
   var buyingCombo=combo.value!=="";
   $("#qty").disabled=buyingCombo;
   $("[data-f=qty]").hidden=buyingCombo;
   if(l==="unsure"){$("#sumTxt").textContent="Chưa chọn dòng bỉm";return null}
   var selection=buyingCombo?combo.selectedOptions[0].text:q+" bịch";
-  $("#sumTxt").textContent=selection+" · "+$("#line").selectedOptions[0].text+" · "+$("#type").selectedOptions[0].text;
+  var parts=size.value.split(" · "),picked=size.value?" · Size\u00a0"+parts[0].split(" ")[0]+" ("+parts[1].replace(/ /g,"\u00a0").replace("–","\u2060–\u2060")+")":"";
+  $("#sumTxt").textContent=selection+" · "+$("#line").selectedOptions[0].text+" · "+$("#type").selectedOptions[0].text+picked;
   return null;
 }
 ["line","type","qty"].forEach(function(i){$("#"+i).addEventListener("change",calc)});calc();
@@ -1062,7 +1066,7 @@ document.addEventListener("click",function(e){
 document.addEventListener("mouseout",function(e){if(!e.relatedTarget&&e.clientY<=0&&!seen.exit&&innerWidth>760&&!submitted){seen.exit=1;track("exit_intent",{scroll_max:seen.maxpct||0})}});
 
 /* ============ Form: validate, đo từng trường, chống spam, gửi đơn ============ */
-document.getElementById("size").addEventListener("change",function(){if(this.value){document.getElementById("line").value="summer";document.getElementById("type").value=this.value.includes("quần")?"quan":"dan";calc()}});
+document.getElementById("size").addEventListener("change",function(){if(this.value){document.getElementById("line").value="summer";document.getElementById("type").value=sizeType(this.value)}calc()});
 /* Bảng chọn size gọn: dựng từ chính ô <select id="size">, nên dữ liệu đơn giữ nguyên */
 (function(){
   var sel=$("#size"),khung=sel.parentNode,nhan=$("label[for=size]",khung);
@@ -1086,6 +1090,7 @@ document.getElementById("size").addEventListener("change",function(){if(this.val
   nut.addEventListener("click",function(){mo(bang.hidden)});
   khung.addEventListener("keydown",function(e){if(e.key==="Escape"&&!bang.hidden){mo(false);nut.focus()}});
   khung.appendChild(nut);khung.appendChild(bang);sel.hidden=true;if(nhan)nhan.htmlFor="sizeNut";
+  sel.addEventListener("change",ve);
   ve();
 })();
 var comboField=$("#selectedCombo");
