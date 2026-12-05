@@ -922,6 +922,9 @@ var CFG={
   HOTJAR_ID:"",            // Hotjar (tùy chọn)
   ENDPOINT:"https://crmmebe.com/nhan-don-landing", // URL nhận đơn (Google Apps Script/Sheet, CRM, server CAPI). Trống = lưu tạm trên máy khách + gợi ý Zalo
   CAPI_ENDPOINT:"",        // URL server gửi Conversions API (cần backend, xem ghi chú bàn giao)
+  MA_DON:"SN5",            // đầu mã đơn riêng của trang này: mỗi landing đặt một đầu mã khác nhau để nhìn mã là biết đơn từ trang nào
+  CHUONG_TRINH:"Sinh nhật Bemom 5 tuổi", // tên chương trình đang chạy trên trang, gửi kèm đơn
+  KE_HOACH:"",             // tên kế hoạch cố định cho trang; để trống thì lấy utm_campaign trên liên kết khách bấm vào
   OFFER_END:"",            // "2026-12-31T23:59:00+07:00": hạn ưu đãi chung, ưu tiên hơn bộ đếm 3 ngày 23:45:00 của bản nháp
   ZALO:"https://zalo.me/0378229888",
   PRICES:{ // giá niêm yết kèm quà theo wiki "Chính sách giá và chiết khấu Bemom online"; CHỦ XÁC NHẬN trước khi chạy quảng cáo
@@ -1131,12 +1134,13 @@ f.addEventListener("submit",function(e){
   if(Date.now()-T0<3000){$("#formErr").style.display="block";$("#formErr").textContent="Mẹ vui lòng kiểm tra lại thông tin rồi gửi lại nhé.";return}
   if(!$("#agree").checked){$("#formErr").style.display="block";$("#formErr").textContent="Mẹ tick đồng ý để Bemom liên hệ nhé.";return}
   if(!validate())return;
-  var val=calc(),id=(window.__orderId=window.__orderId||uid()),ma="BM-"+id.slice(-6).toUpperCase(),btn=$("#submit");btn.disabled=true;btn.textContent="Đang gửi...";
-  /* một dòng đọc được ngay trong CRM: mã đơn, khách chọn gì, giá khách đã thấy trên trang */
+  var val=calc(),id=(window.__orderId=window.__orderId||uid()),ma=CFG.MA_DON+"-"+id.slice(-6).toUpperCase(),btn=$("#submit");btn.disabled=true;btn.textContent="Đang gửi...";
+  /* một dòng đọc được ngay trong CRM: mã đơn, chương trình, kế hoạch, khách chọn gì, giá khách đã thấy trên trang */
   var chon=comboField.value?comboField.selectedOptions[0]:null,gia=chon&&Number(chon.dataset.price)||null;
   var chiTiet=$("#sumTxt").textContent.replace(/\u2060/g,"").replace(/\u00a0/g," ");
-  var ghiChu="Mã đặt hàng: "+ma+". "+(chon?chon.value:"Khách chọn")+": "+chiTiet+". "+(gia?"Giá trên trang: "+vnd(gia):"Giá: chờ Bemom báo")+".";
-  var order={note:ghiChu,combo:comboField.value,size:$("#size").value,event_id:id,time:new Date().toISOString(),name:$("#name").value.trim(),phone:normPhone($("#phone").value),line:$("#line").value,type:$("#type").value,weight:$("#weight").value,qty:chon?1:Number($("#qty").value),addr:$("#addr").value.trim(),total_est:gia,promo_consent:$("#promo").checked,ab_headline:VAR,seconds_on_page:Math.round((Date.now()-T0)/1e3),fbp:cookie("_fbp"),fbc:cookie("_fbc")||(ATTR.fbclid?"fb.1."+Date.now()+"."+ATTR.fbclid:""),ttclid:ATTR.ttclid||"",attr:ATTR,ua:navigator.userAgent};
+  var keHoach=CFG.KE_HOACH||ATTR.utm_campaign||"";
+  var ghiChu="Mã đặt hàng: "+ma+". "+(CFG.CHUONG_TRINH?"Chương trình: "+CFG.CHUONG_TRINH+". ":"")+(keHoach?"Kế hoạch: "+keHoach+". ":"")+(chon?chon.value:"Khách chọn")+": "+chiTiet+". "+(gia?"Giá trên trang: "+vnd(gia):"Giá: chờ Bemom báo")+".";
+  var order={order_code:ma,program:CFG.CHUONG_TRINH,plan:keHoach,note:ghiChu,combo:comboField.value,size:$("#size").value,event_id:id,time:new Date().toISOString(),name:$("#name").value.trim(),phone:normPhone($("#phone").value),line:$("#line").value,type:$("#type").value,weight:$("#weight").value,qty:chon?1:Number($("#qty").value),addr:$("#addr").value.trim(),total_est:gia,promo_consent:$("#promo").checked,ab_headline:VAR,seconds_on_page:Math.round((Date.now()-T0)/1e3),fbp:cookie("_fbp"),fbc:cookie("_fbc")||(ATTR.fbclid?"fb.1."+Date.now()+"."+ATTR.fbclid:""),ttclid:ATTR.ttclid||"",attr:ATTR,ua:navigator.userAgent};
   function done(sentOk){
     submitted=true;
     if(sentOk) track("lead_submit",{value:val||0,currency:"VND",line:order.line,qty:order.qty,delivered:sentOk},{name:"Lead",id:id,tt:"SubmitForm",data:{value:val||0,currency:"VND",content_name:order.line}});
