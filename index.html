@@ -76,7 +76,7 @@ input,select,textarea{width:100%;padding:13px 14px;border:2px solid #d7def0;bord
 input:focus,select:focus,textarea:focus{outline:0;border-color:var(--orange)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .err{color:#d12d2d;font-size:13px;min-height:0;display:none}
-.bad input,.bad select{border-color:#d12d2d}.bad .err{display:block}
+.bad input,.bad select,.bad .szbtn{border-color:#d12d2d}.bad .err{display:block}
 .sum{background:var(--sky2);border-radius:14px;padding:12px;font-size:clamp(13.5px,3.7vw,15px);display:flex;align-items:center;gap:10px}
 .sum b{color:var(--orange);font-size:clamp(13.5px,3.9vw,18px);line-height:1.35;flex:none;white-space:nowrap}.sum span{min-width:0;flex:1;align-self:stretch;display:flex;align-items:center;line-height:1.4;border-left:2px solid var(--orange);padding-left:10px}.dongy{display:flex;align-items:flex-start;gap:10px;margin:0;font-size:14px;font-weight:500;line-height:1.5;cursor:pointer}.dongy+.dongy{margin-top:2px}.dongy input{flex:none;width:20px;height:20px;min-height:0;margin:1px 0 0;padding:0}.dongy span{flex:1;min-width:0}.note .ship{display:inline-block;color:var(--orange);font-size:15px;font-weight:800}
 .note{font-size:13px;color:#6a7491}
@@ -827,7 +827,7 @@ footer a{color:#ffd9b8}
         <div data-f="weight"><label for="weight">Cân nặng của bé (kg)</label><input id="weight" name="weight" type="number" inputmode="decimal" min="1" max="40" step="0.1" placeholder="Ví dụ 8.5"><div class="err">Cân nặng nên từ 1 đến 40 kg</div></div>
         <div data-f="qty"><label for="qty">Số bịch</label><select id="qty" name="qty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
       </div>
-      <div data-f="size"><label for="size">Size bỉm Bemom Summer</label><select id="size" name="size"><option value="">Chọn size</option><optgroup label="Tã dán"><option>NB dán · dưới 4 kg · 72 miếng</option><option>S dán · 3–8 kg · 60 miếng</option><option>M dán · 6–11 kg · 52 miếng</option><option>L dán · 9–14 kg · 50 miếng</option></optgroup><optgroup label="Tã quần"><option>M quần · 6–11 kg · 52 miếng</option><option>L quần · 9–12 kg · 50 miếng</option><option>XL quần · 12–17 kg · 48 miếng</option><option>2XL quần · trên 15 kg · 44 miếng</option><option>3XL quần · trên 17 kg · 40 miếng</option><option>4XL quần · trên 20 kg · 38 miếng</option></optgroup></select></div>
+      <div data-f="size"><label for="size">Size bỉm Bemom Summer</label><select id="size" name="size"><option value="">Chọn size</option><optgroup label="Tã dán"><option>NB dán · dưới 4 kg · 72 miếng</option><option>S dán · 3–8 kg · 60 miếng</option><option>M dán · 6–11 kg · 52 miếng</option><option>L dán · 9–14 kg · 50 miếng</option></optgroup><optgroup label="Tã quần"><option>M quần · 6–11 kg · 52 miếng</option><option>L quần · 9–12 kg · 50 miếng</option><option>XL quần · 12–17 kg · 48 miếng</option><option>2XL quần · trên 15 kg · 44 miếng</option><option>3XL quần · trên 17 kg · 40 miếng</option><option>4XL quần · trên 20 kg · 38 miếng</option></optgroup></select><div class="err" role="alert">Mẹ chọn size cho bé giúp Bemom</div></div>
       <div data-f="addr"><label for="addr">Địa chỉ nhận hàng <span class="note">(tỉnh/thành, quận/huyện, phường/xã)</span></label><input id="addr" name="addr" autocomplete="street-address" required><div class="err">Mẹ nhập địa chỉ giúp Bemom</div></div>
       <div class="sum"><b id="sumVal">Bemom chốt đơn<br>cho mẹ nhé.</b><span id="sumTxt">Tạm tính</span></div>
       <p class="note">Giá và quà tặng sẽ được xác nhận khi tư vấn. <strong class="ship">Shop miễn phí giao hàng.</strong></p>
@@ -1034,6 +1034,7 @@ function calc(){
   if(l!=="summer")combo.value="";
   /* bảng size là của Bemom Summer: đổi dòng bỉm hoặc loại tã thì bỏ size không còn khớp */
   if(size.value&&(l!=="summer"||sizeType(size.value)!==t)){size.value="";size.dispatchEvent(new Event("change"))}
+  if(l!=="summer"||size.value)size.closest("[data-f=size]").classList.remove("bad");
   var buyingCombo=combo.value!=="";
   $("#qty").disabled=buyingCombo;
   $("[data-f=qty]").hidden=buyingCombo;
@@ -1092,7 +1093,7 @@ document.getElementById("size").addEventListener("change",function(){if(this.val
   });
   nut.addEventListener("click",function(){mo(bang.hidden)});
   khung.addEventListener("keydown",function(e){if(e.key==="Escape"&&!bang.hidden){mo(false);nut.focus()}});
-  khung.appendChild(nut);khung.appendChild(bang);sel.hidden=true;if(nhan)nhan.htmlFor="sizeNut";
+  khung.appendChild(nut);khung.appendChild(bang);khung.appendChild($(".err",khung));sel.hidden=true;if(nhan)nhan.htmlFor="sizeNut";
   sel.addEventListener("change",ve);
   ve();
 })();
@@ -1125,7 +1126,9 @@ function validate(){
   var ok=true,n=$("#name").value.trim(),p=normPhone($("#phone").value),a=$("#addr").value.trim(),w=$("#weight").value;
   bad("name",n.length<2);bad("phone",!PH.test(p));bad("addr",a.length<6);
   bad("weight",w!==""&&(+w<1||+w>40));
-  var firstBad=$(".bad input,.bad select");if(firstBad){ok=false;track("form_error",{fields:$$(".bad").map(function(x){return x.dataset.f}).join(",")});firstBad.focus()}
+  /* bảng size là của Bemom Summer (mọi combo đều là Summer): chọn dòng này thì phải chọn size */
+  bad("size",$("#line").value==="summer"&&!$("#size").value);
+  var firstBad=$(".bad input,.bad select:not([hidden]),.bad .szbtn");if(firstBad){ok=false;track("form_error",{fields:$$(".bad").map(function(x){return x.dataset.f}).join(",")});firstBad.focus()}
   return ok;
 }
 f.addEventListener("submit",function(e){
