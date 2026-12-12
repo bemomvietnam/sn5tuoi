@@ -887,7 +887,7 @@ footer a{color:#ffd9b8}
 <h3>3. Chia sẻ thông tin</h3>
 <p>Bemom không bán thông tin của mẹ. Thông tin chỉ được chuyển cho đơn vị vận chuyển, đối tác thanh toán, nhà cung cấp công cụ vận hành khi cần để hoàn tất đơn và chăm sóc mẹ, hoặc cho cơ quan nhà nước khi có yêu cầu theo quy định pháp luật.</p>
 <h3>4. Cookie và công cụ đo lường</h3>
-<p>Trang dùng Google Analytics, Meta Pixel (Facebook) và Microsoft Clarity để biết mẹ thấy phần nào khó dùng và đo hiệu quả quảng cáo. Các công cụ này chỉ chạy sau khi mẹ bấm "Đồng ý" ở thông báo cookie. Mẹ bấm "Từ chối" thì không đo lường, và mẹ đổi lựa chọn bất cứ lúc nào qua mục "Cài đặt cookie" ở chân trang. Nếu mẹ bấm "Đồng ý", hệ thống quản lý đơn của Bemom có thể gửi cho Meta (Facebook) việc mẹ đã đăng ký hoặc đã chốt đơn, giá trị đơn, số điện thoại đã mã hóa một chiều (băm SHA-256), mã nhận diện do Meta Pixel đặt trên trình duyệt, loại trình duyệt và địa chỉ trang, để đo hiệu quả quảng cáo. Mẹ bấm "Từ chối" khi đăng ký, hoặc chưa từng bấm "Đồng ý", thì Bemom không gửi.</p>
+<p>Trang dùng Google Analytics, Meta Pixel (Facebook), TikTok Pixel và Microsoft Clarity để biết mẹ thấy phần nào khó dùng và đo hiệu quả quảng cáo. Các công cụ này chỉ chạy sau khi mẹ bấm "Đồng ý" ở thông báo cookie. Mẹ bấm "Từ chối" thì không đo lường, và mẹ đổi lựa chọn bất cứ lúc nào qua mục "Cài đặt cookie" ở chân trang. Nếu mẹ bấm "Đồng ý", hệ thống quản lý đơn của Bemom có thể gửi cho Meta (Facebook) việc mẹ đã đăng ký hoặc đã chốt đơn, giá trị đơn, số điện thoại đã mã hóa một chiều (băm SHA-256), mã nhận diện do Meta Pixel đặt trên trình duyệt, loại trình duyệt và địa chỉ trang, để đo hiệu quả quảng cáo. Mẹ bấm "Từ chối" khi đăng ký, hoặc chưa từng bấm "Đồng ý", thì Bemom không gửi.</p>
 <h3>5. Lưu trữ và bảo vệ</h3>
 <p>Thông tin đặt hàng và chăm sóc được lưu 3 năm kể từ lần giao dịch cuối, hoặc lâu hơn nếu pháp luật yêu cầu. Chỉ nhân sự cần thiết mới được xem thông tin của mẹ. Bemom áp dụng các biện pháp hợp lý để tránh mất, lộ hoặc sử dụng sai thông tin. Khi phát hiện lộ lọt thông tin, Bemom báo cho cơ quan chuyên trách chậm nhất 72 giờ và thông báo cho mẹ theo quy định pháp luật.</p>
 <h3>6. Quyền của mẹ</h3>
@@ -895,7 +895,7 @@ footer a{color:#ffd9b8}
 <h3>7. Thông tin về bé</h3>
 <p>Thông tin về bé do bố mẹ tự nguyện cung cấp và chỉ dùng để tư vấn sản phẩm phù hợp. Bố mẹ là người thực hiện các quyền ở mục 6 thay cho bé.</p>
 <h3>8. Cập nhật chính sách</h3>
-<p>Khi có thay đổi, Bemom cập nhật trên trang này. Cập nhật lần cuối: 06/12/2026. <a href="https://bemom.vn/chinh-sach-bao-mat/" target="_blank" rel="noopener">Xem bản đầy đủ tại bemom.vn</a>.</p>
+<p>Khi có thay đổi, Bemom cập nhật trên trang này. Cập nhật lần cuối: 12/12/2026. <a href="https://bemom.vn/chinh-sach-bao-mat/" target="_blank" rel="noopener">Xem bản đầy đủ tại bemom.vn</a>.</p>
 <form method="dialog"><button class="btn" value="close">Đã hiểu</button></form>
 </div></dialog>
 <style>
@@ -917,7 +917,7 @@ var CFG={
   META_PIXEL_ID:"1141179652056533",      // Meta Pixel (Events Manager)
   GA4_ID:"G-Z52RCPK915",               // G-XXXXXXXXXX
   GTM_ID:"",               // GTM-XXXXXXX (nếu dùng GTM thì GA4/Pixel cấu hình trong GTM, để trống 2 ô trên)
-  TIKTOK_PIXEL_ID:"",      // TikTok Pixel
+  TIKTOK_PIXEL_ID:"DCEJGC3C77UD6H5GUSBG",      // TikTok Pixel
   CLARITY_ID:"zhg4g99tmu",           // Microsoft Clarity: heatmap + ghi lại phiên
   HOTJAR_ID:"",            // Hotjar (tùy chọn)
   ENDPOINT:"https://crmmebe.com/nhan-don-landing", // URL nhận đơn (Google Apps Script/Sheet, CRM, server CAPI). Trống = lưu tạm trên máy khách + gợi ý Zalo
@@ -1007,7 +1007,14 @@ function loadTrackers(){
   if(CFG.GTM_ID){window.dataLayer.push({"gtm.start":Date.now(),event:"gtm.js"});load("https://www.googletagmanager.com/gtm.js?id="+CFG.GTM_ID);LOADED.gtm=1}
   if(CFG.GA4_ID&&!CFG.GTM_ID){load("https://www.googletagmanager.com/gtag/js?id="+CFG.GA4_ID);gtag("js",new Date());gtag("config",CFG.GA4_ID,{send_page_view:true});LOADED.ga=1}
   if(CFG.META_PIXEL_ID&&!CFG.GTM_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",CFG.META_PIXEL_ID);LOADED.meta=1;fbq("track","PageView",{},{eventID:PV_ID})}
-  if(CFG.TIKTOK_PIXEL_ID){!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat([].slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.load=function(e){var n="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];ttq._t=ttq._t||{};ttq._t[e]=+new Date;var o=d.createElement("script");o.async=!0;o.src=n+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load(CFG.TIKTOK_PIXEL_ID);ttq.page()}(window,document,"ttq");LOADED.tt=1}
+  if(CFG.TIKTOK_PIXEL_ID){!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+
+  ttq.load(CFG.TIKTOK_PIXEL_ID);
+  ttq.page();
+}(window, document, 'ttq');LOADED.tt=1}
   if(CFG.CLARITY_ID){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script",CFG.CLARITY_ID);LOADED.clarity=1;
     clarity("set","ab_headline",VAR);if(ATTR.utm_campaign)clarity("set","utm_campaign",ATTR.utm_campaign);if(ATTR.utm_content)clarity("set","utm_content",ATTR.utm_content)}
   if(CFG.HOTJAR_ID){(function(h,o,t,j,a,r){h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};h._hjSettings={hjid:CFG.HOTJAR_ID,hjsv:6};a=o.getElementsByTagName("head")[0];r=o.createElement("script");r.async=1;r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;a.appendChild(r)})(window,document,"https://static.hotjar.com/c/hotjar-",".js?sv=");LOADED.hj=1}
